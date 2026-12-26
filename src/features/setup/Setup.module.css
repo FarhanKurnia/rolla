@@ -1,0 +1,319 @@
+.shell {
+  --yellow: #ffbc19;
+  --ink: #100f0d;
+  --sub: #ded7ca;
+  --pad: clamp(1rem, 5vw, 1.65rem);
+  color: #faf2e5;
+  max-width: 31rem;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: max(1rem, env(safe-area-inset-top)) var(--pad)
+    max(1.45rem, env(safe-area-inset-bottom));
+  background:
+    radial-gradient(ellipse at 45% 45%, #18140f, transparent 72%), #0c0b0a;
+}
+.shell header,
+.action,
+.specs div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.shell header {
+  min-height: 44px;
+  margin-bottom: clamp(0.55rem, 1.75svh, 1rem);
+}
+.shell header button {
+  width: 48px;
+  height: 44px;
+  transform: rotate(180deg);
+  display: grid;
+  justify-content: end;
+  align-content: center;
+}
+.shell button,
+.list label {
+  cursor: pointer;
+}
+.shell button:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+.shell h1,
+.shell h2,
+.brand,
+.action,
+.label strong,
+.instruction strong {
+  font-weight: 800;
+  line-height: 1.04;
+  letter-spacing: -0.045em;
+}
+.shell h1 {
+  font-size: clamp(2rem, 10.8vw, 3.65rem);
+  outline: none;
+}
+.shell h1.picker {
+  font-size: clamp(1.9rem, 8.25vw, 2.6rem);
+}
+.shell h1.logo {
+  font-size: clamp(5rem, 29vw, 9rem);
+  line-height: 0.94;
+  letter-spacing: -0.08em;
+  margin-top: 1.2rem;
+}
+.brand {
+  font-size: 1.5rem;
+  letter-spacing: -0.07em;
+}
+.shell b {
+  display: inline-block;
+  font-size: inherit;
+  border-radius: 50%;
+  width: 0.2em;
+  height: 0.2em;
+  background: var(--yellow);
+  overflow: hidden;
+  vertical-align: baseline;
+  margin-left: 0.045em;
+  line-height: 0;
+  text-indent: -200%;
+}
+
+.instruction div > span {
+  color: var(--yellow);
+}
+.subtitle,
+.body {
+  font-size: clamp(1.1rem, 4.8vw, 1.5rem);
+  line-height: 1.23;
+  letter-spacing: -0.02em;
+  margin-top: 0.7rem;
+}
+.hero {
+  display: grid;
+  place-items: center;
+  margin: auto calc(-1 * var(--pad));
+  flex: 1;
+}
+.hero span {
+  width: min(100%, 47svh);
+  mask-image: linear-gradient(transparent, #000 10%, #000 83%, transparent);
+}
+.shell h2 {
+  font-size: clamp(2rem, 9.6vw, 3.15rem);
+}
+.shell footer {
+  margin-top: auto;
+  padding-top: clamp(1.1rem, 3svh, 2rem);
+  text-align: center;
+}
+.shell a {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+  display: inline-block;
+  padding: 0.8rem;
+}
+.action {
+  width: 100%;
+  gap: 1rem;
+  justify-content: center;
+  background: linear-gradient(110deg, #f7b422, #ffc01d);
+  color: var(--ink);
+  min-height: 3.7rem;
+  border-radius: 0.8rem;
+  font-size: clamp(1.2rem, 5.3vw, 1.55rem);
+  padding: 0.8rem;
+}
+.action:active {
+  background: #e6aa21;
+}
+.count,
+.note,
+.label span,
+.instruction p,
+.specs dt {
+  font-family: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  line-height: 1.4;
+}
+.shell > p.count {
+  margin-top: 0.7rem;
+}
+.count {
+  font-size: 0.94rem;
+  letter-spacing: 0.04em;
+}
+.list {
+  display: grid;
+  grid-auto-rows: 1fr;
+  flex: 1;
+  margin: clamp(1rem, 2.8svh, 2rem) 0 0.4rem;
+  gap: clamp(0.5rem, 1.3svh, 0.85rem);
+}
+.camera,
+.film,
+.instruction {
+  display: flex;
+  position: relative;
+  align-items: center;
+  gap: 0.8rem;
+  border-radius: 1rem;
+  border: 1px solid #312d26;
+  background: radial-gradient(ellipse at 50% 65%, #272019, #191714 74%);
+  padding: 0.6rem 0.9rem;
+}
+.list label:has(input:checked) {
+  border-color: var(--yellow);
+  box-shadow: inset 0 0 0 1px var(--yellow);
+}
+.list label:has(input:focus-visible),
+.shell button:focus-visible,
+.shell a:focus-visible {
+  outline: 3px solid var(--color-paper);
+  outline-offset: 3px;
+}
+.list input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.camera {
+  flex-direction: column;
+  gap: 0.15rem;
+  justify-content: center;
+}
+.camera > span:first-of-type {
+  width: min(30svh, 18rem);
+  max-width: 84%;
+  flex: none;
+}
+.camera .label {
+  align-self: start;
+}
+.label strong,
+.instruction strong {
+  display: block;
+  font-size: clamp(1.15rem, 5vw, 1.55rem);
+  letter-spacing: -0.035em;
+}
+.label span,
+.instruction p {
+  display: block;
+  font-size: clamp(0.77rem, 3.4vw, 1rem);
+  margin-top: 0.25rem;
+  color: var(--sub);
+}
+.check {
+  position: absolute;
+  right: 0.75rem;
+  width: 1.45rem;
+  height: 1.45rem;
+  background: var(--yellow);
+  color: var(--ink);
+  border-radius: 50%;
+}
+.camera .check {
+  top: 0.75rem;
+}
+.film {
+  padding: 0.36rem 2.3rem 0.36rem 0.85rem;
+}
+.film > span:first-of-type {
+  width: clamp(2.7rem, 6.6svh, 4rem);
+  flex: none;
+}
+.film .label strong {
+  font-size: clamp(1rem, 4.45vw, 1.36rem);
+}
+.instruction > span {
+  width: 43%;
+  flex: none;
+}
+.instruction div > span {
+  display: block;
+  font-size: 1.05rem;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+.instruction,
+.camera,
+.film {
+  overflow: hidden;
+}
+.camera > span:first-of-type,
+.film > span:first-of-type,
+.instruction > span,
+.kit span {
+  mask-image:
+    linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent),
+    linear-gradient(transparent, #000 4%, #000 96%, transparent);
+  mask-composite: intersect;
+}
+.scene,
+.kit {
+  margin: auto calc(-1 * var(--pad));
+  mask-image: linear-gradient(transparent, #000 10%, #000 88%, transparent);
+}
+.scene + h2 {
+  font-size: clamp(1.75rem, 8.1vw, 2.6rem);
+}
+.note {
+  font-size: clamp(0.92rem, 4vw, 1.25rem);
+  margin: 1.25rem 0 0.5rem;
+  color: var(--sub);
+}
+.specs div {
+  border-top: 1px solid #50483d;
+  gap: 0.65rem;
+  padding: 0.85rem 0;
+}
+.specs {
+  border-bottom: 1px solid #50483d;
+}
+.specs dd {
+  text-align: right;
+  font-weight: bold;
+  font-size: 1.1rem;
+}
+.kit {
+  display: flex;
+  align-items: end;
+  justify-content: center;
+  padding: 1.8rem 0;
+}
+.kit span:first-child {
+  width: 68%;
+}
+.kit span + span {
+  width: 21%;
+  margin-left: -0.8rem;
+}
+.error {
+  padding: 1rem;
+  font-size: 1rem;
+  color: #ffcfbd;
+  background: #391d13;
+  text-align: left;
+  border-radius: 0.7rem;
+}
+@media (max-width: 360px) {
+  .camera > span:first-of-type {
+    width: min(66%, 11rem);
+  }
+  .film {
+    gap: 0.4rem;
+    padding-left: 0.4rem;
+  }
+  .instruction {
+    padding: 0.5rem;
+  }
+}
+
+.film:has(input:disabled) {
+  opacity: 0.56;
+  cursor: default;
+}

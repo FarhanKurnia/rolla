@@ -1,0 +1,53 @@
+{
+  "name": "rolla",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run typecheck && vite build",
+    "preview": "vite preview",
+    "preview:ios": "npm run build && node scripts/preview-ios.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "icons": "node scripts/pwa-icons.mjs",
+    "test:offline": "node tests/install.browser.mjs && node tests/offline.browser.mjs",
+    "test:browser": "node tests/camera.browser.mjs && node tests/roll.browser.mjs && node tests/setup.browser.mjs && node tests/m35.browser.mjs && node tests/m1.browser.mjs && node tests/m1.browser.mjs --olympus && node tests/shoot.browser.mjs && node tests/shoot.browser.mjs --m1 && node tests/olympus.browser.mjs && node tests/render.browser.mjs && node tests/lab.browser.mjs && node tests/library.browser.mjs && node tests/grain.browser.mjs && node tests/printLeak.browser.mjs && node tests/films.browser.mjs",
+    "lint": "eslint . --max-warnings 0",
+    "format": "prettier --write src tests scripts index.html package.json tsconfig.json vite.config.ts eslint.config.js",
+    "format:check": "prettier --check src tests scripts index.html package.json tsconfig.json vite.config.ts eslint.config.js"
+  },
+  "dependencies": {
+    "dexie": "^4.4.7",
+    "fflate": "^0.8.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^7.18.8"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "eslint": "^10.17.0",
+    "fake-indexeddb": "^6.2.9",
+    "globals": "^17.15.1",
+    "jsdom": "^31.3.0",
+    "playwright": "^1.65.2",
+    "prettier": "^3.10.3",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vite": "^8.4.6",
+    "vite-plugin-pwa": "^2.0.0",
+    "vitest": "^5.1.2"
+  }
+}

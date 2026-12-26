@@ -1,0 +1,243 @@
+.page,
+.detail {
+  --gold: #ffbc24;
+  color: #fff3e0;
+  background:
+    radial-gradient(ellipse at 70% 0%, #2b2016, transparent 52%), #100e0b;
+  min-height: 100svh;
+  max-width: 38rem;
+  margin: auto;
+  padding: max(12px, env(safe-area-inset-top)) clamp(14px, 4.5vw, 24px)
+    max(30px, env(safe-area-inset-bottom));
+}
+.page h1 {
+  font-size: clamp(32px, 9vw, 46px);
+  line-height: 1.1;
+  letter-spacing: -0.055em;
+  font-weight: 700;
+  margin: 22px 0 14px;
+}
+.page h2,
+.detail h2 {
+  font-size: 23px;
+  font-weight: bold;
+  letter-spacing: -0.04em;
+  margin: 1rem 0;
+}
+.page h3,
+.detail h3 {
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  font: 12px monospace;
+  margin-top: 26px;
+}
+.page p,
+.detail p {
+  color: #ddd1bf;
+  line-height: 1.48;
+  margin: 12px 0;
+}
+.page header,
+.row,
+.detail header,
+.detail footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+.page header {
+  padding-bottom: 10px;
+  border-bottom: 1px solid #55432e;
+}
+.page button,
+.page a,
+.detail button {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 6px 4px;
+  color: var(--gold);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.page button:disabled,
+.detail button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.page .primary,
+.page a {
+  overflow-wrap: anywhere;
+  display: grid;
+  place-items: center;
+  background: var(--gold);
+  color: #160f06;
+  border-radius: 14px;
+  width: 100%;
+  min-height: 54px;
+  margin: 14px 0;
+}
+.page .danger {
+  color: #ff927a;
+}
+.page .card {
+  display: block;
+  width: 100%;
+  border-radius: 17px;
+  background: linear-gradient(140deg, #29221a, #191611);
+  border: 1px solid #413426;
+  margin: 20px 0;
+  text-align: left;
+  padding: 14px;
+  color: #ffebcd;
+}
+.caption {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+  font: 12px monospace;
+  color: #d7c8b5;
+  margin: 20px 0;
+}
+.caption strong {
+  color: #fff3df;
+  font:
+    bold 21px Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.04em;
+}
+.caption small {
+  text-align: right;
+  font-size: 12px;
+}
+.card .caption {
+  margin: 0 0 16px;
+}
+.strip,
+.sheet {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  position: relative;
+  background: #090806;
+  padding: 12px 4px;
+  margin-bottom: 14px;
+}
+.strip:before,
+.strip:after {
+  position: absolute;
+  content: "";
+  left: 4px;
+  right: 4px;
+  top: 3px;
+  height: 5px;
+  background: repeating-linear-gradient(
+    to right,
+    #6b5438 0 8px,
+    transparent 8px 15px
+  );
+}
+.strip:after {
+  top: auto;
+  bottom: 3px;
+}
+.strip img,
+.strip span,
+.sheet img,
+.sheet span {
+  display: grid;
+  place-items: center;
+  object-fit: contain;
+  width: 100%;
+  aspect-ratio: 1.5;
+  background: #030303;
+  font: 11px monospace;
+}
+.sheet {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 4px;
+}
+.sheet button {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding: 2px;
+  border: 2px solid transparent;
+  text-align: left;
+  font: 14px monospace;
+}
+.sheet button[aria-pressed="true"] {
+  border-color: var(--gold);
+}
+.detail {
+  position: fixed;
+  inset: 0;
+  background: #060606;
+  padding: 0;
+  max-width: none;
+  min-height: 0;
+}
+.detail header,
+.detail footer {
+  position: absolute;
+  inset: 0 0 auto;
+  background: #111d;
+  padding: max(8px, env(safe-area-inset-top))
+    max(12px, env(safe-area-inset-right)) 8px
+    max(12px, env(safe-area-inset-left));
+}
+.detail footer {
+  inset: auto 0 0;
+  padding-block: 8px max(8px, env(safe-area-inset-bottom));
+}
+.detail button {
+  font-size: 14px;
+}
+.stage {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.stage img {
+  max-width: none;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.stage p {
+  text-align: center;
+  margin-top: 40vh;
+}
+.info {
+  background: #201c16;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 24px;
+  max-height: 90%;
+  overflow: auto;
+  border-radius: 20px 20px 0 0;
+}
+.page progress {
+  width: 100%;
+  accent-color: var(--gold);
+}
+.page dl {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  font: 14px monospace;
+  gap: 14px;
+  padding-block: 18px;
+  border-block: 1px dashed #6f583e;
+}
+.page dd {
+  text-align: right;
+}
+.page small {
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,93 @@
+.lab {
+  max-width: 38rem;
+  margin: auto;
+  padding: max(1.5rem, env(safe-area-inset-top)) 1.25rem
+    max(3rem, env(safe-area-inset-bottom));
+}
+.lab header,
+.lab dt {
+  color: #e6b82e;
+  font: 0.8rem/1.6 monospace;
+}
+.lab a,
+.lab label {
+  display: inline-block;
+  padding-block: 0.8rem;
+}
+.lab h1 {
+  font-size: 2.4rem;
+  font-weight: 600;
+  letter-spacing: -0.05em;
+}
+.lab h2 {
+  margin-top: 1.6rem;
+  font-size: 1.55rem;
+  font-weight: 600;
+}
+.lab p {
+  color: #b5b0a4;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+.preview {
+  position: relative;
+  background: #070706;
+  margin: 1.3rem 0 0.8rem;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid #555247;
+}
+.preview video {
+  width: 100%;
+  aspect-ratio: 3/2;
+  max-height: 48svh;
+  object-fit: contain;
+}
+.preview span {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #b5b0a4;
+}
+.actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin: 1rem 0 0.5rem;
+}
+.actions button {
+  flex: 1 1 auto;
+  min-height: 3rem;
+  padding: 0.65rem 0.9rem;
+  background: #292923;
+  border-radius: 0.6rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.actions button:first-child {
+  background: #e6b82e;
+  color: #11110f;
+}
+.actions button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.lab input {
+  accent-color: #e6b82e;
+}
+.lab dl {
+  margin-top: 0.75rem;
+}
+.lab dl div {
+  display: grid;
+  grid-template-columns: 42% 1fr;
+  gap: 1rem;
+  padding: 0.7rem 0;
+  border-top: 1px solid #34342d;
+  overflow-wrap: anywhere;
+}
+.lab dd {
+  font-size: 0.9rem;
+  text-align: right;
+}

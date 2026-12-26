@@ -1,0 +1,134 @@
+.page {
+  max-width: 40rem;
+  margin: auto;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding: max(1rem, env(safe-area-inset-top)) 14px
+    max(1.5rem, env(safe-area-inset-bottom));
+  background: radial-gradient(
+    ellipse at 50% 41%,
+    #332b21,
+    #120f0c 54%,
+    #0d0b09 82%
+  );
+  color: #fff5e4;
+}
+.page header,
+.page section,
+.page footer,
+.page h1,
+.sub {
+  margin-inline: 6px;
+}
+.page header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 3svh;
+}
+.page a {
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 44px;
+}
+.page header span,
+.sub,
+.page footer,
+.page h2 span {
+  font:
+    0.79rem/1.5 ui-monospace,
+    monospace;
+  color: #d9cdbb;
+}
+.page h1 {
+  font-size: clamp(2.4rem, 11vw, 4rem);
+  font-weight: 750;
+  letter-spacing: -0.06em;
+  line-height: 1.12;
+}
+.sub {
+  color: #ffbf23;
+  margin-top: 6px;
+}
+.stage {
+  flex: 1;
+  display: grid;
+  align-items: center;
+  min-height: clamp(210px, 65vw, 390px);
+  padding-block: 22px;
+}
+.body {
+  position: relative;
+}
+.body svg {
+  filter: drop-shadow(0 16px 12px #000a);
+}
+.pin {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+.pin span {
+  font:
+    bold 13px/23px ui-monospace,
+    monospace;
+  width: 25px;
+  height: 25px;
+  background: #110e0be6;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px #0008;
+}
+.pin[aria-pressed="true"] span {
+  color: #171008;
+  background: #ffc132;
+  border-color: #16100b;
+  box-shadow: 0 0 0 3px #ffffff90;
+}
+.views {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  background: #221e19;
+  padding: 4px;
+  border: 1px solid #42392c;
+  border-radius: 16px;
+}
+.views button {
+  min-height: 44px;
+  font-size: 0.89rem;
+  border-radius: 12px;
+  font-weight: 600;
+}
+.views [aria-pressed="true"] {
+  background: #ffbc19;
+  color: #191106;
+}
+.page section {
+  min-height: 9rem;
+  padding-block: 24px;
+}
+.page h2 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.page h2 span {
+  color: #ffbf23;
+  margin-right: 7px;
+}
+.page section p {
+  margin-top: 5px;
+  color: #e6ddcf;
+}
+.page footer {
+  padding-top: 16px;
+  border-top: 1px solid #3e362d;
+}
+.page button {
+  cursor: pointer;
+}

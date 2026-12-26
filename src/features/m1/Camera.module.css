@@ -1,0 +1,205 @@
+.camera {
+  position: fixed;
+  inset: 0;
+  width: 100dvw;
+  height: 100dvh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  color: #f1f0e8;
+  background: #111513;
+  padding: 0 max(14px, env(safe-area-inset-right))
+    max(8px, env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left));
+  font-size: 14px;
+}
+.camera header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 40px;
+  font:
+    12px ui-monospace,
+    monospace;
+}
+.camera strong {
+  font:
+    bold 18px Helvetica,
+    Arial,
+    sans-serif;
+  letter-spacing: -0.03em;
+}
+.camera header span:last-child {
+  margin-left: auto;
+  color: #9be0b0;
+}
+.layout {
+  min-height: 0;
+  flex: 1;
+  display: grid;
+  grid-template-columns: clamp(183px, 26%, 310px) 1fr;
+  gap: 12px;
+}
+.stage {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1;
+  container-type: size;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  border-radius: 16px;
+  background: radial-gradient(ellipse at 46% 42%, #87857d, #393b37 87%);
+  overflow: hidden;
+}
+.body {
+  position: relative;
+  width: min(96cqw, 138cqh);
+  filter: drop-shadow(0 9px 7px #0009);
+}
+.body[data-angle="Open"] {
+  width: min(98cqw, 182cqh);
+}
+.camera aside {
+  grid-row: 1;
+  grid-column: 1;
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 5px 2px;
+  scrollbar-width: thin;
+}
+.camera h1,
+.camera h2 {
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  font-size: 19px;
+}
+.camera p {
+  color: #d2d6cf;
+  line-height: 1.35;
+}
+.camera button,
+.camera a {
+  min-height: 44px;
+  flex-shrink: 0;
+  background: #282e29;
+  border-radius: 7px;
+  font-weight: bold;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.camera button:disabled {
+  opacity: 0.55;
+}
+.camera .primary {
+  background: #53e681;
+  color: #082511;
+  box-shadow: inset 0 -3px #15442a;
+  font-size: 16px;
+}
+.camera button:active {
+  scale: 0.98;
+}
+.views {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+}
+.views button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1px #85d69c;
+  color: #9de4af;
+}
+.camera .control {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: none;
+  border-radius: 50%;
+  width: 46px;
+  height: 46px;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.control span {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-content: center;
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow:
+    0 0 0 4px #57f78c66,
+    0 0 0 1px black;
+  font-size: 20px;
+}
+.control span:not(:empty) {
+  background: #071a0eaa;
+}
+.finder {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(100cqw, 150cqh);
+  aspect-ratio: 3/2;
+  background: black;
+}
+.finder[data-portrait="true"] {
+  width: min(100cqw, 66.66cqh);
+  aspect-ratio: 2/3;
+}
+.finder video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.message {
+  position: absolute;
+  background: #161914;
+  padding: 12px;
+  border-radius: 8px;
+  max-width: 90%;
+}
+.shade {
+  position: absolute;
+  inset: 0;
+  background: #000a;
+  display: grid;
+  place-items: center;
+}
+.shade section {
+  width: min(390px, 92%);
+  padding: 18px;
+  border-radius: 14px;
+  background: #161c18;
+  max-height: 95%;
+  overflow: auto;
+}
+.shade p {
+  margin: 12px 0;
+}
+.shade button {
+  width: 48%;
+  margin-right: 2%;
+}
+.camera progress {
+  width: 100%;
+  accent-color: #53e681;
+}
+@media (orientation: portrait) {
+  .camera {
+    width: 100dvh;
+    height: 100dvw;
+    transform-origin: 0 0;
+    transform: translateX(100dvw) rotate(90deg);
+    padding: 0 max(12px, env(safe-area-inset-bottom)) 8px
+      max(14px, env(safe-area-inset-top));
+  }
+  .finder[data-portrait="true"] {
+    inset: 50% auto auto 50%;
+    width: min(66.66cqw, 100cqh);
+    transform: translate(-50%, -50%) rotate(-90deg);
+  }
+}

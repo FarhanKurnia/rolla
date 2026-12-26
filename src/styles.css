@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f3f0e7;
+  --color-amber-film: #e6b82e;
+}
+
+body {
+  background: #11110f;
+  color: var(--color-paper);
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}

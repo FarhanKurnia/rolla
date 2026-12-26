@@ -1,0 +1,60 @@
+.shell {
+  min-height: 100svh;
+  display: grid;
+  align-content: space-between;
+  gap: 3rem;
+  max-width: 48rem;
+  margin: auto;
+  padding: max(2rem, env(safe-area-inset-top))
+    max(1.5rem, env(safe-area-inset-right))
+    max(2rem, env(safe-area-inset-bottom))
+    max(1.5rem, env(safe-area-inset-left));
+}
+.rail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: space-between;
+  color: #b5b0a4;
+  font:
+    0.7rem/1.5 ui-monospace,
+    monospace;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+.title {
+  font-size: clamp(4rem, 25vw, 8rem);
+  font-weight: 700;
+  letter-spacing: -0.085em;
+  line-height: 1;
+  margin-bottom: 0.8rem;
+}
+.strip {
+  width: min(62vw, 17rem);
+  margin: 0 auto 2.5rem;
+  padding: 0 5%;
+  background: #25231f;
+  transform: rotate(-6deg);
+  box-shadow: 0 1.5rem 2rem #0005;
+}
+.strip::before,
+.strip::after {
+  content: "";
+  display: block;
+  height: 1.5rem;
+  background: linear-gradient(
+      90deg,
+      transparent 24%,
+      #11110f 24% 76%,
+      transparent 76%
+    )
+    0 center / 12.5% 0.65rem repeat-x;
+}
+.frame {
+  aspect-ratio: 3/2;
+  background:
+    radial-gradient(ellipse 95% 48% at 85% 104%, #271d1a 99%, transparent),
+    radial-gradient(ellipse 90% 52% at 5% 94%, #733421 99%, transparent),
+    radial-gradient(circle at 60% 38%, #ffe69d 14%, transparent 14.6%),
+    linear-gradient(#bd5233, #f9ae50 68%, #ffd982);
+}

@@ -1,0 +1,17 @@
+{
+ "id": "/",
+ "name": "Rolla",
+ "short_name": "Rolla",
+ "description": "Shoot a roll, develop your film and keep your photos on this device.",
+ "lang": "en",
+ "start_url": "/",
+ "scope": "/",
+ "display": "standalone",
+ "background_color": "#11110f",
+ "theme_color": "#11110f",
+ "icons": [
+  {"src":"/pwa/rolla-192.png","type":"image/png","sizes":"192x192","purpose":"any"},
+  {"src":"/pwa/rolla-512.png","type":"image/png","sizes":"512x512","purpose":"any"},
+  {"src":"/pwa/rolla-maskable.png","type":"image/png","sizes":"512x512","purpose":"maskable"}
+ ]
+}
